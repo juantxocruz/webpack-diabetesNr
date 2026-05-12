@@ -35,12 +35,48 @@ export function dateIsOnRange(range, check) {
   }
   return false;
 }
-export function calculate_age(dob) {
-  var diff_ms = Date.now() - dob.getTime();
-  var age_dt = new Date(diff_ms);
-  var age_dt_full = age_dt.getUTCFullYear();
 
-  return Math.abs(age_dt.getUTCFullYear() - 1970);
+function calculate_days_simple(date1, date2) {
+  return Math.floor((date2 - date1) / (1000 * 60 * 60 * 24));
+}
+
+export function calculate_age(birthDate) {
+  if (!(birthDate instanceof Date) || isNaN(birthDate.getTime())) {
+    throw new Error("Invalid date format. Expected a valid JavaScript Date object.");
+  }
+
+  const today = new Date();
+
+  // Compute regular age
+  let regularAge = today.getFullYear() - birthDate.getFullYear();
+  const monthDiff = today.getMonth() - birthDate.getMonth();
+  const dayDiff = today.getDate() - birthDate.getDate();
+
+  if (monthDiff < 0 || (monthDiff === 0 && dayDiff < 0)) {
+    regularAge--;
+  }
+
+  // Calculate next birthday
+  const nextBirthday = new Date(today.getFullYear(), birthDate.getMonth(), birthDate.getDate());
+  if (nextBirthday < today) {
+    nextBirthday.setFullYear(today.getFullYear() + 1);
+  }
+
+  // Calculate last birthday (FIXED: use actual last birthday, not always last year)
+  const lastBirthday = new Date(today.getFullYear(), birthDate.getMonth(), birthDate.getDate());
+  if (lastBirthday > today) {
+    lastBirthday.setFullYear(today.getFullYear() - 1);
+  }
+
+  // Calculate days to next birthday and from last birthday
+  const daysToNextBirthday = calculate_days_simple(today, nextBirthday);
+  const daysFromLastBirthday = calculate_days_simple(lastBirthday, today);
+
+  // Actuarial age: age on nearest birthday (original FoxPro logic)
+  // "Es la edad que tienes en tu cumpleaños más cercano, sea el pasado o el futuro"
+  const actuarialAge = daysToNextBirthday < daysFromLastBirthday ? regularAge + 1 : regularAge;
+
+  return { regular: regularAge, actuarial: actuarialAge };
 }
 
 export function isNumberKey(evt) {

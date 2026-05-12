@@ -322,7 +322,7 @@ function initBirthday() {
         _date = new Date(e.currentTarget.value);
         if (!dateIsHigher(_date)) {
             if (dateIsOnRange(dateRange, _date)) {
-                _age = calculate_age(new Date(e.currentTarget.value));
+                _age = calculate_age(new Date(e.currentTarget.value)).regular;
                 document.getElementById("birthday_msg").style.display = "none";
             } else {
                 openModalWindow(e, dateRangeModalSetup);
