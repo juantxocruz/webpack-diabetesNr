@@ -1,5 +1,5 @@
-export function calcTobacco(cigarretes, cigars, pipes) {
-    let units = +cigarretes + (+cigars * 3) + (+pipes * 2);
+export function calcTobacco(cigarettes, cigars, pipes) {
+    let units = +cigarettes + (+cigars * 3) + (+pipes * 2);
     let result = 0;
     if (units <= 0) {
         result += 0;
