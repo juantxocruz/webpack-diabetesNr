@@ -632,6 +632,19 @@ function initReset() {
         resetNodeFields(dateFields);
     }
 }
+
+function initPdfButton() {
+    const pdfButton = document.getElementById('pdf_button');
+    if (pdfButton) {
+        pdfButton.addEventListener('click', () => {
+            // Determine PDF filename based on language
+            const lang = idiom.toLowerCase();
+            const pdfUrl = `https://davinci.nacionalre.es/pdfs/cuesdiab_${lang}.pdf`;
+            window.open(pdfUrl, '_blank');
+        });
+    }
+}
+
 function disableEnter() {
 
     diabetes_cal.addEventListener('keydown', (e) => {
@@ -660,6 +673,7 @@ let init = () => {
     initModalResults();
     initSubmit();
     initReset();
+    initPdfButton();
     disableEnter();
     setFormDictionary();
 
