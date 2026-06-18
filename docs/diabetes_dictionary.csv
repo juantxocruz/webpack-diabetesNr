@@ -57,16 +57,16 @@ hem5,"De 9,1 a 10",From 9.1 to 10,De 9.1 à 10
 hem6,Más de 10,More than 10,Plus de 10
 hemoglobin,hemoglobina,hemoglobin,hémoglobine
 imc,índice de masa corporal,body mass index,Indice de masse corporelle
-ins1,Hasta 25 unidades diarias de insulina,Up to 25 units of insulin daily,Jusqu'à 25 unités d'insuline par jour
+ins1,Hasta 25 unidades o antidiabéticos orales,Up to 25 units of oral antidiabetic drugs,Jusqu'à 25 unités de médicaments antidiabétiques oraux
 ins1_less_25,Hasta 25 ,Up to 25 ,Jusqu'à 25 
 ins1_units,unidades diarias de insulina,units of insulin daily,unités quotidiennes d'insuline
-ins2,Más de 25 unidades diarias de insulina,More than 25 units of insulin daily,Plus de 25 unités d'insuline par jour
-ins2_more_25,Más de 25,More than 25,Plus de 25 
+ins2,Más de 25 unidades diarias,More than 25 units of insulin daily,Plus de 25 unités d'insuline par jour
+ins2_more_25,Más de 25 unidades,More than 25,Plus de 25 
 ins2_units,unidades diarias de insulina,units of insulin daily,unités quotidiennes d'insuline
 insulin,insulina,insulin,insuline
 insulin,Insulina,Insulin,insuline
 intro_blood_pressure,Presión arterial (mm Hg.). Teclee al menos una toma.,Blood pressure (mmHg),Tension artérielle (mm Hg.). Saisir au moins un cliché.
-intro_insulin,Cantidades,Quantities,Quantités
+intro_insulin,Unidades diarias o antidiabéticos orales,Daily units or oral antidiabetic drugs, Unités quotidiennes ou médicaments antidiabétiques oraux
 intro_milligrams,Miligramos por decilitro (mg/dL),Milligrams per deciliter (mg/dL),Milligrammes par décilitre (mg/dL)
 intro_millimole,Milimol por litro (mmol/l),Millimole per liter (mmol/l),Millimoles par litre (mmol/l)
 kidney_disease,Enfermedad renal asociada,Associated kidney disease,Maladie rénale associée
